@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escrow Transaction</title>
+  <link rel="stylesheet" href="/css/transaction.css" />
+  <script src="/js/chunk.6.ulsa0hix.js" type="module"></script>
+ 
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <a href="/" class="back-link"></a>
+      <div class="logo">
+        <span class="icon">🔒</span>
+        <span class="name">Secure Swap</span>
+        <small>Authorized Buyer Interface</small>
+      </div>
+      <div class="wallet">
+        <span class="wallet-id"> <%= transaction.sellerAddress.substring(0, 8) %>...<%= transaction.sellerAddress.slice(-6) %> </span>
+        <span class="status authorized">AUTHORIZED</span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <div class="status-box">
+        <% if (transaction.status === 'expired') { %>
+          <span class="expired">● EXPIRED</span>
+        <% } else if (transaction.status === 'locked') { %>
+          <span class="locked">● LOCKED</span>
+        <% } else if (transaction.status === 'pending') { %>
+          <span class="pending">● PENDING</span>
+        <% } else { %>
+          <span class="status">● <%= transaction.status.toUpperCase() %></span>
+        <% } %>
+
+        <h2>Escrow Transaction</h2>
+        <p class="subtitle">Secure P2P cryptocurrency exchange</p>
+
+        <% if (transaction.status === 'expired') { %>
+          <div class="expired">
+            <strong>⚠️ Transaction Expired</strong>
+            <p>This transaction has expired and is no longer available for purchase.</p>
+          </div>
+        <% } %>
+      </div>
+
+      <div class="transaction-grid">
+        <div class="transaction-details">
+          <h3>Transaction Details</h3>
+          <div class="detail">
+            <strong>Transaction ID:</strong> <%= transaction.transactionId %>
+          </div>
+          <div class="detail">
+            <strong>Seller Address:</strong> 
+            <%= transaction.sellerAddress.substring(0, 8) %>...<%= transaction.sellerAddress.slice(-6) %>
+          </div>
+          <div class="detail">
+            <strong>Token Contract:</strong> 
+            <%= transaction.tokenContract.substring(0, 8) %>...<%= transaction.tokenContract.slice(-6) %>
+          </div>
+          <div class="dates">
+            <span>
+              Created: 
+              <strong><%= new Date(transaction.createdAt).toLocaleDateString() %></strong>
+            </span>
+            <span>
+              Expires: 
+              <strong><%= new Date(transaction.expiresAt).toLocaleDateString() %></strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="purchase-box">
+          <h4>$ Purchase Price</h4>
+          <h2>$<%= transaction.purchasePrice.toLocaleString() %></h2>
+          <p><%= transaction.tokenAmount.toLocaleString() %> tokens</p>
+        </div>
+      </div>
+
+      <!-- Attachments Section -->
+      <section class="attachments">
+        <div class="section-header">
+          <h3><span class="icon">📎</span> Attachments <span class="count">0</span></h3>
+          <button class="upload-btn">+ Upload File</button>
+        </div>
+
+        <div class="attachment-box">
+          <div class="file-icon">📄</div>
+          <p class="no-file">No files attached yet</p>
+          <small>Upload documents, contracts, or proof of payment</small>
+        </div>
+      </section>
+
+      <!-- Verify Wallet Section -->
+      <section class="verify-wallet">
+        <div class="shield-icon">🛡️</div>
+        <h3>Verify Your Wallet</h3>
+        <p>Please sign a verification message to proceed with the transaction.</p>
+        <button  class="verify-btn xisopvt xk6lputk94">🛡️ Verify Wallet</button>
+      </section>
+    </main>
+  </div>
+  
+</body>
+</html>

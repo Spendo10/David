@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Transaction Link</title>
+  <link rel="stylesheet" href="/css/generate-link.css">
+</head>
+<body>
+  <div class="modal-container">
+    <div class="modal-box">
+      <h2>Generate Transaction Link</h2>
+
+      <form action="/transactions/generate-link" method="POST">
+        <div class="form-group">
+          <label for="transaction">Available Transactions</label>
+          <select id="transaction" name="transaction" required>
+            <% if (transactions && transactions.length > 0) { %>
+              <option value="">Select transaction</option>
+              <% transactions.forEach((t, index) => { %>
+                <option value="<%= t.transactionId %>">
+                  <%= t.transactionId %> — $<%= t.purchasePrice.toLocaleString() %>
+                </option>
+              <% }) %>
+            <% } else { %>
+              <option value="">No transactions available</option>
+            <% } %>
+          </select>
+        </div>
+
+        <div class="security-notice">
+          <div class="icon">⚠️</div>
+          <div class="text">
+            <strong>Security Notice</strong>
+            <p>Generated links provide secure access to specific transactions. Share only with verified buyers through secure channels.</p>
+          </div>
+        </div>
+
+        <div class="button-group">
+          <button type="button" class="cancel-btn">Cancel</button>
+          <button type="submit" class="generate-btn">Generate Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

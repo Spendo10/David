@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Center</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <style>
+   
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="left-header">
+      <a href="#" class="back-link">← Back to Platform</a>
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <div>
+          <div class="logo-text">Admin Control Center</div>
+          <div class="subtitle">Enterprise Management</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-header">
+      <div class="admin-status">
+        <div class="green-dot"></div>
+        <div class="wallet">0x6c7e...64bf</div>
+        <div class="role">ADMIN</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#" class="active">📊 Dashboard</a>
+    <a href="#">💲 Fund Management</a>
+    <a href="#">📈 Transaction Monitor</a>
+    <a href="/transactions/create-transaction">💲 Create Transaction</a>
+    <a href="/transactions/generate-link">🔗 Link Generator</a>
+     <a href="/transactions/php-link">🔗 PHP-LINK</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <h2 class="section-title">Platform Overview</h2>
+    <p class="section-subtitle">Real-time insights into your escrow platform performance</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="growth">+12.5%</div>
+        <div class="card-icon">📈</div>
+        <h2>7</h2>
+        <p>Total Transactions</p>
+      </div>
+
+      <div class="card">
+        <div class="growth">+25.8%</div>
+        <div class="card-icon">💵</div>
+        <h2>$30000000000.4M</h2>
+        <p>Total Volume</p>
+      </div>
+
+      <div class="card">
+        <div class="growth">+5.2%</div>
+        <div class="card-icon">✅</div>
+        <h2>0</h2>
+        <p>Completed</p>
+      </div>
+
+      <div class="card">
+        <div class="growth">3</div>
+        <div class="card-icon">⏱️</div>
+        <h2>$0</h2>
+        <p>Managed Funds</p>
+      </div>
+    </div>
+    <!-- RECENT ACTIVITY SECTION -->
+<section class="recent-activity">
+  <h2 class="section-title">Recent Activity</h2>
+
+  <% if (transactions && transactions.length > 0) { %>
+    <div class="activity-list">
+      <% transactions.forEach((txn, index) => { %>
+        <div class="activity-item">
+          <div class="activity-left">
+            <div class="activity-number"><%= index + 1 %></div>
+            <div class="activity-details">
+              <div class="activity-id"><%= txn.transactionId %></div>
+              <div class="activity-address"><%= txn.sellerAddress.substring(0, 6) %>...<%= txn.sellerAddress.slice(-4) %></div>
+            </div>
+          </div>
+          <div class="activity-right">
+            <div class="amount">$<%= txn.purchasePrice.toLocaleString() %></div>
+            <div class="status <%= txn.status %>"><%= txn.status %></div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="no-transactions">
+      <p>No transactions found. Create a transaction to get started.</p>
+     <a 
+  href="/transactions/create-transaction" 
+  style="
+    display: inline-block;
+    background-color: #28a745;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+  "
+  onmouseover="this.style.backgroundColor='#218838'"
+  onmouseout="this.style.backgroundColor='#28a745'"
+>
+  Create Transaction
+</a>
+
+    </div>
+  <% } %>
+</section>
+
+
+  </main>
+</body>
+</html>

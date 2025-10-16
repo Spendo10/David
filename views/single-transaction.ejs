@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="left-header">
+      <a href="/transactions" class="back-link">← Back to Transactions</a>
+      <div class="logo">
+        <div class="logo-icon"></div>
+        <div>
+          <div class="logo-text">Admin Control Center</div>
+          <div class="subtitle">Enterprise Management</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-header">
+      <div class="admin-status">
+        <div class="green-dot"></div>
+        <div class="wallet">0x6c7e...64bf</div>
+        <div class="role">ADMIN</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a href="#">📊 Dashboard</a>
+    <a href="#">💲 Fund Management</a>
+    <a href="#">📈 Transaction Monitor</a>
+    <a href="/transactions/create-transaction">💲 Create Transaction</a>
+    <a href="/transactions/generate-link" class="active">🔗 Link Generator</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <h2 class="section-title">Transaction Details</h2>
+    <p class="section-subtitle">Recently updated transaction with generated link</p>
+
+    <!-- RECENT ACTIVITY SECTION -->
+    <section class="recent-activity">
+      <% if (transaction) { %>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-left">
+              <div class="activity-number">#1</div>
+              <div class="activity-details">
+                <div class="activity-id"><%= transaction.transactionId %></div>
+                <div class="activity-address">
+                  <%= transaction.sellerAddress.substring(0, 6) %>...<%= transaction.sellerAddress.slice(-4) %>
+                </div>
+              </div>
+            </div>
+            <div class="activity-right">
+              <div class="amount">$<%= transaction.purchasePrice.toLocaleString() %></div>
+              <div class="status <%= transaction.status %>"><%= transaction.status %></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="transaction-link" style="margin-top: 20px;">
+          <p><strong>Access Link:</strong></p>
+          <a href="<%= transaction.url %>" target="_blank" style="color: #007bff; text-decoration: underline;">
+            <%= transaction.url %>
+          </a>
+        </div>
+      <% } else { %>
+        <div class="no-transactions">
+          <p>No transaction found. Please generate a link again.</p>
+          <a 
+            href="/transactions/generate-link"
+            style="
+              display: inline-block;
+              background-color: #28a745;
+              color: #fff;
+              padding: 10px 20px;
+              border-radius: 6px;
+              text-decoration: none;
+              font-weight: 600;
+              font-size: 14px;
+              transition: background-color 0.3s ease;
+            "
+            onmouseover="this.style.backgroundColor='#218838'"
+            onmouseout="this.style.backgroundColor='#28a745'"
+          >
+            Generate Link
+          </a>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>
